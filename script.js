@@ -5,6 +5,7 @@ let area = document.querySelector(".bg");
 let startButton = document.querySelector(".start-btn");
 let loseTitle = document.querySelector(".lose-alert");
 
+const timerDisplay = document.querySelector(".timer");
 let x = 0;
 let y = 0;
 const speed = 10;
@@ -25,10 +26,15 @@ startButton.addEventListener("click", () => {
     startButton.textContent = "Start";
     startButton.style.backgroundColor = "";
     cube.blur();
+    let food = null;
   }
 });
 
 cube.addEventListener("keydown", (e) => {
+  // fix window scrolling on key down
+  if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.key)) {
+    e.preventDefault(); // stop page from scrolling
+  }
   // translates Cubes parameters as object values
   const areaRect = area.getBoundingClientRect();
   const cubeRect = cube.getBoundingClientRect();
